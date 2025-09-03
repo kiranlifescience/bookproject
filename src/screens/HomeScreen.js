@@ -19,7 +19,7 @@ import { useToast } from '../context/ToastContext';
 import { RefreshControl } from 'react-native';
 import { persistor } from '../Redux/store';
 import { resetLocalBooks } from '../Redux/Book/BookSlice';
-
+import { incrementStartIndex } from '../Redux/Book/BookSlice';
 export default function HomeScreen() {
    const { showToast } = useToast()
   const navigation = useNavigation();
@@ -95,8 +95,6 @@ if (remainder !== 0) {
       navigation={navigation} />;
   },[isGridView,navigation])
 
-const [page, setPage] = useState(0);
-
 const handleLoadMore = useCallback(() => {
   if (loading) return;
 
@@ -108,7 +106,7 @@ const handleLoadMore = useCallback(() => {
   dispatch(fetchBooks({
     searchTerm: search || 'all',
     category: selectedCategory === 'All' ? '' : selectedCategory,
-    startIndex: startIndex + 20,
+    startIndex: startIndex ,
   }));
 }, [dispatch, search, selectedCategory, hasMore, loading, startIndex])
 
@@ -145,6 +143,7 @@ const spin = rotation.interpolate({
 // useEffect(() => {
 //   console.log("Local Books:", localBooks.length);
 // }, [localBooks])
+
 const onEndReachedCalledDuringMomentum = useRef(false)
   return (
     <SafeAreaView style={{flex:1,backgroundColor:theme.background }}>

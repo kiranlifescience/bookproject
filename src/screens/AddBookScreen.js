@@ -27,7 +27,7 @@ const AddBookScreen = ({route} ) => {
   const [title, setTitle] = useState(bookToEdit?.volumeInfo?.title || '');
   // console.log("hi",title);
 const [price, setPrice] = useState(() => {
-  if (!bookToEdit) return ""; // brand new book → empty input
+  if (!bookToEdit) return ""; 
 
   if (bookToEdit?.saleInfo?.saleability === "NOT_FOR_SALE") {
     return "Not for sale";
@@ -97,7 +97,7 @@ const [price, setPrice] = useState(() => {
       body: `Your book "${bookTitle}" was added successfully.`,
       sound: true,
     },
-    trigger: null, // null = show immediately
+    trigger: null, 
   });
 };
 
@@ -199,7 +199,7 @@ if (lowered === "not for sale") {
     const newBook = {
       //  id:  bookToEdit ? bookToEdit.id : Date.now().toString(),
       etag:trimmedEtag,
-      //  id: bookToEdit?.id || Date.now().toString() || bookToEdit?.etag , // do NOT use Date.now() for API edits
+      //  id: bookToEdit?.id || Date.now().toString() || bookToEdit?.etag , 
       id: bookToEdit?.id || (bookToEdit?.isApiBook ? bookToEdit?.etag : Date.now().toString()),
   isApiBook: bookToEdit?.isApiBook || false,
        kind:trimmedKind,
@@ -223,16 +223,16 @@ if (bookToEdit) {
     if (bookToEdit?.isApiBook) {
       dispatch(updateApiBook(newBook));   
       showToast("Book Edited ");
-      // await triggerLocalNotification(trimmedTitle); // ✅ works now
+      // await triggerLocalNotification(trimmedTitle); 
     } else {
       dispatch(updateLocalBook(newBook));
       showToast("Book Edited ");
-      // await triggerLocalNotification(trimmedTitle); // ✅ works now
+      // await triggerLocalNotification(trimmedTitle); 
     }
   } else {
     dispatch(addLocalBook(newBook));  
     showToast("Book Added ");
-    await triggerLocalNotification(trimmedTitle); // ✅ works now
+    await triggerLocalNotification(trimmedTitle); 
   }
       navigation.navigate('Home') 
   };
@@ -246,8 +246,8 @@ if (bookToEdit) {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <StatusBar
-          barStyle="dark-content"          // dark icons for light bg
-          backgroundColor="#f4d9bbff"      // match header bg or a slightly darker shade
+          barStyle="dark-content"         
+          backgroundColor="#f4d9bbff"      
           translucent={false}
         />
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={80} >

@@ -10,10 +10,10 @@ import { StatusBar } from 'react-native';
 const screenWidth = Dimensions.get('window').width;
 
 export default function LocalBookScreen() {
+  const [isGridView, setIsGridView] = React.useState(true)
   const navigation = useNavigation();
   const { theme } = useContext(ThemeContext);
   const dispatch = useDispatch();
-  const flatListRef = useRef(null);
 
   const localBooks = useSelector(state => state.books.localBooks);
 
@@ -28,12 +28,12 @@ export default function LocalBookScreen() {
  const renderItem = useCallback(
   ({ item }) => {
     if (item.empty) {
-      return <View style={{ flex: 1, margin: 10, minHeight: 250 }} />;
+      return <View style={{ flex: 1, minHeight: 250 }} />;
     }
 
     return (
-      <View style={{ flex: 1, margin: 0, minHeight: 250 }}>
-        <Bookcard book={item} id={item.id} isGridView={true} navigation={navigation} />
+      <View style={{ flex: 1, margin: 0, }}>
+        <Bookcard book={item} id={item.id} isGridView={isGridView} navigation={navigation} />
         <TouchableOpacity
           onPress={() =>
             Alert.alert(
@@ -45,17 +45,23 @@ export default function LocalBookScreen() {
               ]
             )
           }
-          style={{ position: "absolute",bottom:20,right:15}}
+          style={{ position: "absolute",top:10,right:10,zIndex:100,}}
         >
-          <Ionicons name="trash-outline" size={20} color={theme.icon} />
+          <Ionicons name="close-outline" size={30} color={theme.icon} style={{backgroundColor: theme.cardBackgroundWithOpacity,borderRadius:20}} />
         </TouchableOpacity>
+        
       </View>
     );
   },
   [navigation, dispatch]
 );
 
-
+const renderEmptyComponent=()=>{
+  return(
+  <View style={{flex:1,alignItems:'center',justifyContent:'center',marginTop:20}}>
+    <Text style={{fontSize:25,color:theme.text,}}>No Localbooks... </Text>
+  </View>
+)}
   const handleClearLocalBooks = () => {
     Alert.alert(
       'Clear Local Books',
@@ -70,12 +76,21 @@ export default function LocalBookScreen() {
     navigation.setOptions({
       title: 'Local Books',
       headerRight: () => (
+        <View style={{flexDirection:'row'}}>
         <TouchableOpacity onPress={handleClearLocalBooks} style={{ marginRight: 15 }}>
           <Ionicons name="trash-outline" size={24} color='black' />
         </TouchableOpacity>
+        <TouchableOpacity onPress={() => setIsGridView(!isGridView)} style={{ marginRight: 15 }}>
+          <Ionicons 
+            name={isGridView ? "list-outline" : "grid-outline"} 
+            size={25} 
+            color='black' 
+          />
+        </TouchableOpacity>
+         </View>
       ),
     });
-  }, [navigation, theme, localBooks]);
+  }, [navigation, theme, localBooks,isGridView]);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: theme.background }}>
@@ -87,24 +102,17 @@ export default function LocalBookScreen() {
       />
       <FlatList
         data={paddedBooks}
+         key={isGridView ? 'grid' : 'list'}
         keyExtractor={(item, index) => item?.id?.toString() || index.toString()}
-        numColumns={numColumns}
-        ref={flatListRef}
+        numColumns={isGridView?numColumns:1}
         renderItem={renderItem}
         contentContainerStyle={{ paddingTop: 20, paddingBottom: 40, paddingHorizontal: 15 }}
+        ListEmptyComponent={renderEmptyComponent}
       />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerBox: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end', 
-    padding: 0,
-  },
-  iconBtn: {
-    padding: 6,
-    borderRadius: 8,
-  },
+ 
 });

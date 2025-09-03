@@ -97,20 +97,17 @@ updateApiBook: (state, action) => {
         if (startIndex === 0) {
           state.apiBooks = books;
         } else {
-          // append but avoid duplicates by id
           const existingIds = new Set(state.apiBooks.map(b => b.id));
           const newBooks = books.filter(b => !existingIds.has(b.id));
           state.apiBooks = [...state.apiBooks, ...newBooks];
         }
 
         state.totalItems = totalItems;
-        // state.hasMore = state.apiBooks.length < totalItems;
-        if (books.length === 0) {
-    state.hasMore = false;
-  } else {
-    state.hasMore = state.apiBooks.length < totalItems;
-  }
-        state.startIndex = startIndex;
+        state.hasMore = state.apiBooks.length < totalItems;
+
+        // Increment startIndex for next fetch
+        state.startIndex = state.apiBooks.length;
+
         state.loading = false;
       })
       .addCase(fetchBooks.rejected, (state, action) => {

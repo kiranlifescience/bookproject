@@ -11,11 +11,9 @@ import { PersistGate } from "redux-persist/integration/react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 export default function App() {
   const {pushToken,lastNotification}=usePushNotifications()
-    // console.log("Got push token:", expoPushToken);
  useEffect(() => {
   if (pushToken) {
-    console.log("Got push token:", pushToken);
-    // ✅ send this to your Node.js backend for FCM
+    // console.log("Got push token:", pushToken); //removed for now
   }
 }, [pushToken])
 

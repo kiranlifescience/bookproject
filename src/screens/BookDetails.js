@@ -64,7 +64,10 @@ function Info({route}){
   const [readMore, setReadMore] = useState(false)
 const description = book?.volumeInfo?.description 
 const toggleReadMore = () => setReadMore(!readMore)
-const displayedText = readMore ? description : description.length > 200  ? description.slice(0, 200) + '...'  : description;
+// const displayedText = readMore ? description : description?.length > 200  ? description.slice(0, 200) + '...'  : description;
+const displayedText = description ? readMore ? description : description.length > 200 ? description.slice(0, 200) + "..."
+                                : description
+                             : "No description available";
 
   return(
     <ScrollView contentContainerStyle={{
@@ -74,7 +77,7 @@ const displayedText = readMore ? description : description.length > 200  ? descr
       }}>
   <View style={[styles.tabContent, { backgroundColor: theme.background }]}> 
   <Text style={{ fontSize: 18, lineHeight: 25 ,color:theme.text}}><Text style={[styles.label, { color: theme.text }]}> Description: </Text> {displayedText} </Text>
-  {description.length > 200 && (
+  {description?.length > 200 && (
     <Pressable onPress={toggleReadMore}>
   <Text style={{ color: 'green', marginTop: 8 ,textDecorationLine:'underline',fontSize:18}}>
     {readMore ? 'Read Less' : 'Read More'}

@@ -50,7 +50,7 @@ export default function usePushNotifications() {
 }
 
 async function registerForPushNotificationsAsync() {
-  console.log("registerForPushNotificationsAsync called");
+  // console.log("registerForPushNotificationsAsync called");
 
   if (!Device.isDevice) {
     Alert.alert("Must use a physical device for Push Notifications");
@@ -79,12 +79,12 @@ async function registerForPushNotificationsAsync() {
       // For Android standalone apps → FCM token
       const tokenResponse = await Notifications.getExpoPushTokenAsync();
      token = tokenResponse.data;
-      console.log("Expo Push Token:", token);
+      // console.log("Expo Push Token:", token);//removed for now 
     } else {
       // For iOS or Expo Go → Expo push token
       const tokenResponse = await Notifications.getExpoPushTokenAsync();
       token = tokenResponse.data;
-      console.log("Expo Push Token:", token);
+      // console.log("Expo Push Token:", token);//removed for now 
     }
   } catch (error) {
     console.log("❌ Error fetching push token:", error);

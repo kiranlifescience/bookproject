@@ -8,6 +8,7 @@ export const LightTheme = {
   icon: 'black',
   scrollTopBtn: 'green',
   borderColor:'black',
+  cardBackgroundWithOpacity:'rgba(255,255,255,0.7)'
 };
 
 export const DarkTheme = {
@@ -18,6 +19,7 @@ export const DarkTheme = {
   icon: 'white',
   scrollTopBtn: '#444444',
   borderColor:'white',
+   cardBackgroundWithOpacity:'rgba(0,0,0,0.5)'
 };
 
 export const ThemeContext = createContext();
